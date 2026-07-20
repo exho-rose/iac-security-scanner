@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iac-security-scanner"
+version = "0.1.0"
+description = "Static analysis CLI for finding AWS security misconfigurations in Terraform"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Reet Sharma" }]
+dependencies = ["python-hcl2>=6.0.0,<9.0.0"]
+
+[project.scripts]
+iac-scanner = "iac_scanner.__main__:main"
+
+[tool.setuptools]
+packages = ["iac_scanner", "iac_scanner.checks"]
